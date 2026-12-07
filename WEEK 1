@@ -1,0 +1,111 @@
+#include <stdio.h>
+#define SIZE 5
+
+int stack[SIZE];
+int top = -1;
+
+// Push operation
+void push()
+{
+    int value;
+
+    if (top == SIZE - 1)
+    {
+        printf("Stack Overflow!\n");
+        return;
+    }
+
+    printf("Enter the element: ");
+
+    if (scanf("%d", &value) != 1)
+    {
+        printf("Invalid input!\n");
+        return;
+    }
+
+    top++;
+    stack[top] = value;
+
+    printf("%d inserted successfully.\n", value);
+}
+
+// Pop operation
+void pop()
+{
+    if (top == -1)
+    {
+        printf("Stack Underflow!\n");
+    }
+    else
+    {
+        printf("Deleted element: %d\n", stack[top]);
+        top--;
+    }
+}
+
+// Display operation
+void display()
+{
+    int i;
+
+    if (top == -1)
+    {
+        printf("Stack is Empty!\n");
+    }
+    else
+    {
+        printf("Stack elements are:\n");
+
+        for (i = top; i >= 0; i--)
+        {
+            printf("%d\n", stack[i]);
+        }
+    }
+}
+
+// Main function
+int main()
+{
+    int choice;
+
+    while (1)
+    {
+        printf("\n--- STACK OPERATIONS ---\n");
+        printf("1. Push\n");
+        printf("2. Pop\n");
+        printf("3. Display\n");
+        printf("4. Exit\n");
+
+        printf("Enter your choice: ");
+
+        if (scanf("%d", &choice) != 1)
+        {
+            printf("Invalid input! Exiting.\n");
+            break;
+        }
+
+        switch (choice)
+        {
+            case 1:
+                push();
+                break;
+
+            case 2:
+                pop();
+                break;
+
+            case 3:
+                display();
+                break;
+
+            case 4:
+                printf("Program terminated successfully.\n");
+                return 0;
+
+            default:
+                printf("Invalid Choice! Try again.\n");
+        }
+    }
+
+    return 0;
+}
